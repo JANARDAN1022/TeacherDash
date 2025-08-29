@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TeacherDash</title>
+  </head>
+  <body>
+    <div id="root">
+      If you see this text the document loaded; React will replace this content
+      shortly.
+    </div>
+    <script>
+      // early error hook to make runtime errors visible in dev
+      window.addEventListener("error", function (e) {
+        try {
+          document.body.innerHTML =
+            '<pre style="color:red;padding:20px">Early error: ' +
+            (e.error?.message || e.message) +
+            "</pre>";
+        } catch (_) {}
+        console.error("Early error", e.error || e.message);
+      });
+      window.addEventListener("unhandledrejection", function (e) {
+        try {
+          document.body.innerHTML =
+            '<pre style="color:red;padding:20px">Unhandled rejection: ' +
+            (e.reason?.message || JSON.stringify(e.reason)) +
+            "</pre>";
+        } catch (_) {}
+        console.error("Unhandled rejection", e.reason);
+      });
+    </script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
